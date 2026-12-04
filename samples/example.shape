@@ -1,0 +1,90 @@
+// ShapeScript sample file for testing Zed syntax highlighting,
+// bracket matching, auto-indentation, and symbol outline.
+
+/*
+   Nested block comments are supported in ShapeScript:
+   /* inner comment */
+   Everything here should highlight as @comment.
+*/
+
+detail 32
+background 0.1 0.12 0.16
+
+define pillarCount 6
+define ringRadius 3.5
+define showLabel true
+
+define pillar {
+    option height 2.5
+    option radius 0.35
+    option tint #44aaff
+
+    assert height > 0 "Height must be positive"
+    assert radius > 0
+
+    group {
+        cylinder {
+            size (radius * 2) height (radius * 2)
+            color tint
+            metallicity 0.2
+            roughness 0.4
+        }
+        sphere {
+            position 0 (height / 2) 0
+            size (radius * 2.2)
+            color white
+        }
+    }
+}
+
+difference {
+    cylinder {
+        size (ringRadius * 2.4) 0.5 (ringRadius * 2.4)
+        color 0.25 0.28 0.32
+    }
+    cylinder {
+        size (ringRadius * 1.4) 0.8 (ringRadius * 1.4)
+    }
+}
+
+for i in 0 to (pillarCount - 1) {
+    define angle (i * 2 / pillarCount)
+    define x (sin(angle * pi) * ringRadius)
+    define z (cos(angle * pi) * ringRadius)
+
+    pillar {
+        position x 1.25 z
+        height (2 + (i % 3) * 0.5)
+    }
+}
+
+if showLabel and not preview {
+    extrude {
+        text "ShapeScript\nDemo"
+        position 0 -1.2 0
+    }
+} else {
+    lathe {
+        path {
+            point 0 0
+            point 0.8 0
+            curve 1.0 0.6
+            point 0.4 1.2
+            point 0 1.2
+        }
+        position 0 0.25 0
+        color orange
+    }
+}
+
+switch pillarCount {
+    case 4 {
+        print "Square layout"
+    }
+    case 6, 8 {
+        print "Polygonal layout:" bounds.size.x
+    }
+    else {
+        print "Custom layout"
+    }
+}

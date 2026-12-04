@@ -1,0 +1,16 @@
+id = "shapescript"
+name = "ShapeScript"
+version = "0.1.0"
+schema_version = 1
+authors = ["Sunshine <snshn@tutanota.com>"]
+description = "ShapeScript language support and syntax highlighting for Zed"
+repository = "https://github.com/snshn/zed-shapescript"
+
+[grammars.shapescript]
+# Local development path for testing with "zed: install dev extension".
+# After running `tree-sitter generate` and committing `src/parser.c` in
+# `tree-sitter-shapescript`, update `rev` to that commit SHA.
+# Before publishing to zed-industries/extensions, change `repository` to
+# your public GitHub repository URL.
+repository = "https://github.com/snshn/tree-sitter-shapescript"
+rev = "3b4dd40d7ec2056beef99ef2c3967e78033cb979d90e3286f6f805dec5bf73d4"
